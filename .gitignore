@@ -1,0 +1,7 @@
+target/
+*.exe
+*.jks
+*.log
+config.json
+atalhos/
+ferramentas/
