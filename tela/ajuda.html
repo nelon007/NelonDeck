@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>NelonDeck: instalar e ajuda</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/icone.png">
+<style>
+@font-face{font-family:Barlow;font-weight:600;src:url(/barlow.woff2) format("woff2")}
+@font-face{font-family:Teko;font-weight:600;src:url(/teko.woff2) format("woff2")}
+*{box-sizing:border-box}
+body{margin:0;background:#07090d;color:#e9edf4;font:600 17px/1.55 Barlow,sans-serif}
+header{background:#000 url(/fundo/tatico-0.jpg) 100% 30%/auto 190% no-repeat;border-bottom:1px solid #2a3340}
+header div,main{max-width:1000px;margin:auto;padding:0 24px}
+header div{padding:44px 24px 36px;display:flex;align-items:center;gap:20px}header img{width:76px;height:76px}
+h1{margin:0;font:600 58px/.8 Teko,sans-serif;padding-top:10px}header p{margin:0;color:#aeb6c4;max-width:28ch}
+main{padding:12px 24px 80px}
+section{padding:30px 0;border-bottom:1px solid #1d2530;display:grid;grid-template-columns:260px minmax(0,1fr);gap:12px 40px}
+h2{margin:0;font:600 32px/1 Teko,sans-serif}p{margin:0 0 12px;max-width:62ch}ol,ul{margin:0 0 12px;padding-left:22px;max-width:62ch}li{margin-bottom:6px}
+b{color:#ffab78;font-weight:600}
+summary{cursor:pointer;padding:6px 0;color:#c9d1dd}details ul{margin-top:4px}
+button{font:600 26px/1 Teko,sans-serif;background:#ff8a45;color:#1b0a00;border:0;padding:15px 26px 9px;cursor:pointer}
+button:disabled{background:#2b3340;color:#98a2b3;cursor:default}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#cel{border:1px solid #2a3340;padding:18px 20px;margin-bottom:14px}#cel p{margin:0}#cel p+p{color:#aeb6c4}
+form{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+label{display:flex;align-items:center;gap:10px;margin-top:18px;cursor:pointer;width:fit-content}label input{width:22px;height:22px;accent-color:#ff8a45;margin:0}
+input[id=canal]{font:inherit;color:#fff;background:#121823;border:1px solid #465063;padding:10px 14px;width:260px}
+@media(max-width:760px){section{grid-template-columns:1fr}header{background-image:none}}
+</style>
+</head>
+<body>
+<header><div><img src="/icone.png" alt=""><h1>NelonDeck</h1><p data-t="0">Seu Android antigo como painel do PC, pelo cabo USB.</p></div></header>
+<main>
+<section><h2 data-t="1">Libere o celular</h2><div>
+<p data-t="2">Precisa ser feito uma vez, em qualquer Android 5 ou mais novo.</p>
+<ol><li data-t="3">Abra <b>Configurações</b> e entre em <b>Sobre o telefone</b>.</li><li data-t="4">Toque 7 vezes em <b>Número da versão</b>.</li><li data-t="5">Volte, abra <b>Opções do desenvolvedor</b> e ligue a <b>Depuração USB</b>.</li></ol>
+<details><summary data-t="6">Não achei no meu celular</summary><ul>
+<li data-t="7">Samsung: Sobre o telefone > Informações do software > Número de compilação.</li>
+<li data-t="8">Xiaomi, Redmi e Poco: toque 7 vezes em Versão da MIUI ou do HyperOS. Depois ligue também <b>Instalar via USB</b>.</li>
+<li data-t="9">Motorola: Sobre o telefone > Número da versão. As opções ficam em Sistema > Avançado.</li></ul></details>
+</div></section>
+<section><h2 data-t="10">Instale o app</h2><div>
+<p data-t="11">Conecte o celular com um cabo que passe dados. Alguns cabos só carregam.</p>
+<div id="cel" role="status"><p id="estado">Procurando.</p><p id="texto"></p></div>
+<button id="fazer" disabled>Aguarde</button>
+<label><input type="checkbox" id="inicio"> <span>Abrir junto com o Windows</span></label>
+</div></section>
+<section><h2 data-t="12">Use no dia a dia</h2><div>
+<ul><li data-t="13">Deixe o NelonDeck aberto no PC. Ele fica no ícone perto do relógio.</li>
+<li data-t="14">Arraste para o lado para trocar de tela. O botão no canto de baixo, à direita, troca o tema e os atalhos.</li>
+<li data-t="15">Jogo fora da Steam: pelo ícone perto do relógio, abra a <b>Pasta de atalhos</b> e coloque o atalho dele lá.</li>
+<li data-t="16">Para sair do app no celular, aperte Voltar 5 vezes seguidas.</li></ul>
+</div></section>
+<section><h2 data-t="17">Live no OBS</h2><div>
+<p data-t="18">No OBS, abra <b>Ferramentas > Configurações do servidor WebSocket</b>, marque <b>Ativar servidor WebSocket</b> e clique em OK. Precisa fazer uma vez. A senha o programa lê sozinho neste PC.</p>
+</div></section>
+<section><h2 data-t="19">Chat da Twitch</h2><div>
+<form id="f"><input id="canal" aria-label="Canal da Twitch" placeholder="twitch.tv/" maxlength="60" autocomplete="off" spellcheck="false"><button data-t="20">Salvar canal</button></form>
+<p data-t="21" id="fc" role="status">No celular, abra a tela da live e toque em Chat. Só leitura, sem login.</p>
+</div></section>
+<section><h2 data-t="22">Se algo der errado</h2><div>
+<ul><li data-t="23"><b>O celular não aparece:</b> troque o cabo ou a porta USB e veja se a Depuração USB está ligada.</li>
+<li data-t="24"><b>Mostra "Esperando o PC":</b> abra o NelonDeck no PC e reconecte o cabo.</li>
+<li data-t="25"><b>Placa de vídeo com traços:</b> por enquanto só placas AMD mostram esses dados.</li>
+<li data-t="26"><b>Discord apagado:</b> ele só acende quando o Discord está com som, em uma chamada.</li></ul>
+<p data-t="27">Celular ligado na energia o tempo todo pode estufar a bateria. Se a tampa ou a tela levantar, pare de usar.</p>
+<p data-t="28">Para relatar um erro, clique no ícone perto do relógio, abra o <b>Registro de erros</b> e envie o texto. Ele não guarda senhas, canal nem nomes de jogos.</p>
+</div></section>
+</main>
+<script src="/textos.js"></script>
+<script>
+// Textos longos, na ordem dos data-t acima. Os curtos ficam em textos.js.
+var LONGOS = {
+ "en": [
+  "Your old Android as a PC panel, over the USB cable.",
+  "Unlock the phone",
+  "You do this once, on any Android 5 or newer.",
+  "Open <b>Settings</b> and go to <b>About phone</b>.",
+  "Tap <b>Build number</b> 7 times.",
+  "Go back, open <b>Developer options</b> and turn on <b>USB debugging</b>.",
+  "I can’t find it on my phone",
+  "Samsung: About phone > Software information > Build number.",
+  "Xiaomi, Redmi and Poco: tap MIUI version or OS version 7 times. Then also turn on <b>Install via USB</b>.",
+  "Motorola: About phone > Build number. The options are in System > Advanced.",
+  "Install the app",
+  "Connect the phone with a cable that carries data. Some cables only charge.",
+  "Everyday use",
+  "Keep NelonDeck open on the PC. It lives in the icon near the clock.",
+  "Swipe sideways to change screens. The button in the bottom right corner changes the theme and shortcuts.",
+  "Games outside Steam: from the icon near the clock, open the <b>Shortcuts folder</b> and put the game’s shortcut there.",
+  "To leave the app on the phone, press Back 5 times in a row.",
+  "Streaming with OBS",
+  "In OBS, open <b>Tools > WebSocket Server Settings</b>, check <b>Enable WebSocket server</b> and click OK. You do this once. NelonDeck reads the password on this PC by itself.",
+  "Twitch chat",
+  "Save channel",
+  "On the phone, open the stream screen and tap Chat. Read only, no login.",
+  "If something goes wrong",
+  "<b>The phone doesn’t show up:</b> try another cable or USB port and check that USB debugging is on.",
+  "<b>It says \"Waiting for the PC\":</b> open NelonDeck on the PC and reconnect the cable.",
+  "<b>Dashes on the graphics card:</b> only AMD cards show this data for now.",
+  "<b>Discord button dimmed:</b> it lights up only while Discord is playing sound, as in a call.",
+  "A phone that is always plugged in can get a swollen battery. If the back or the screen lifts, stop using it.",
+  "To report an error, click the icon near the clock, open the <b>Error log</b> and send the text. It keeps no passwords, channel or game names."
+ ],
+ "es": [
+  "Tu Android antiguo como panel del PC, por el cable USB.",
+  "Prepara el móvil",
+  "Se hace una sola vez, en cualquier Android 5 o más nuevo.",
+  "Abre <b>Ajustes</b> y entra en <b>Acerca del teléfono</b>.",
+  "Toca 7 veces <b>Número de compilación</b>.",
+  "Vuelve, abre <b>Opciones de desarrollador</b> y activa la <b>Depuración USB</b>.",
+  "No lo encuentro en mi móvil",
+  "Samsung: Acerca del teléfono > Información de software > Número de compilación.",
+  "Xiaomi, Redmi y Poco: toca 7 veces Versión de MIUI o de HyperOS. Luego activa también <b>Instalar vía USB</b>.",
+  "Motorola: Acerca del teléfono > Número de compilación. Las opciones están en Sistema > Avanzado.",
+  "Instala la app",
+  "Conecta el móvil con un cable que transmita datos. Algunos cables solo cargan.",
+  "Uso diario",
+  "Deja NelonDeck abierto en el PC. Está en el icono junto al reloj.",
+  "Desliza hacia los lados para cambiar de pantalla. El botón de abajo a la derecha cambia el tema y los accesos.",
+  "Juegos fuera de Steam: desde el icono junto al reloj, abre la <b>Carpeta de accesos</b> y pon allí el acceso directo.",
+  "Para salir de la app en el móvil, pulsa Atrás 5 veces seguidas.",
+  "Directo con OBS",
+  "En OBS, abre <b>Herramientas > Ajustes del servidor WebSocket</b>, marca <b>Habilitar servidor WebSocket</b> y acepta. Se hace una vez. NelonDeck lee la contraseña en este PC por sí solo.",
+  "Chat de Twitch",
+  "Guardar canal",
+  "En el móvil, abre la pantalla del directo y toca Chat. Solo lectura, sin iniciar sesión.",
+  "Si algo falla",
+  "<b>El móvil no aparece:</b> prueba otro cable o puerto USB y revisa que la depuración USB esté activa.",
+  "<b>Dice \"Esperando al PC\":</b> abre NelonDeck en el PC y vuelve a conectar el cable.",
+  "<b>Guiones en la tarjeta gráfica:</b> por ahora solo las AMD muestran esos datos.",
+  "<b>Botón de Discord apagado:</b> solo se enciende cuando Discord tiene sonido, como en una llamada.",
+  "Un móvil siempre enchufado puede hinchar la batería. Si la tapa o la pantalla se levantan, deja de usarlo.",
+  "Para informar de un error, haz clic en el icono junto al reloj, abre el <b>Registro de errores</b> y envía el texto. No guarda contraseñas, canal ni nombres de juegos."
+ ]
+};
+if (LONGOS[IDIOMA]) [].forEach.call(document.querySelectorAll('[data-t]'), function (e) { e.innerHTML = LONGOS[IDIOMA][e.dataset.t]; });
+traduzir(document.body);
+var $ = function (i) { return document.getElementById(i); };
+function agir(tipo, v) { return fetch('/acao', { method: 'POST', headers: { 'X-Painel': '1' }, body: JSON.stringify({ tipo: tipo, v: v }) }); }
+function ver() {
+  fetch('/celular').then(function (r) { return r.json(); }).then(function (c) {
+    var a = c.aparelhos, b = $('fazer');
+    $('inicio').checked = c.inicio;
+    $('estado').textContent = c.adb && a.length === 1 && a[0].situacao === 'device' ? a[0].modelo + ' ' + T(a[0].app ? 'conectado, com o NelonDeck instalado.' : 'conectado.') : T(!c.adb ? 'Falta a ferramenta do Google que conversa com o celular (cerca de 8 MB).'
+      : !a.length ? 'Nenhum celular no cabo.' : a.length > 1 ? 'Mais de um celular conectado. Deixe só um para instalar.'
+      : a[0].situacao === 'unauthorized' ? 'Celular encontrado. Aceite o aviso "Permitir depuração USB" na tela dele e marque "Sempre permitir".'
+      : 'Celular encontrado, mas sem resposta. Reconecte o cabo.');
+    var x = c.texto.split('\n'); $('texto').textContent = T(x[0]) + (x[1] ? ' ' + x[1] : '');
+    var pronto = a.length === 1 && a[0].situacao === 'device';
+    b.disabled = c.ocupado || (c.adb && !pronto);
+    b.textContent = T(c.ocupado ? 'Aguarde' : !c.adb ? 'Baixar do Google' : pronto && a[0].app ? 'Atualizar o app' : 'Instalar no celular');
+  }).catch(function () { $('estado').textContent = T('O NelonDeck foi fechado. Abra de novo no PC.'); $('fazer').disabled = true; });
+}
+$('fazer').onclick = function () { this.disabled = true; agir('preparar', 1).then(ver); };
+$('inicio').onchange = function () { agir('inicio', this.checked).then(ver); };
+$('f').onsubmit = function (e) {
+  e.preventDefault();
+  agir('twitch', $('canal').value).then(function (r) { $('fc').textContent = T(r.ok ? ($('canal').value ? 'Canal salvo. Abra o Chat no celular.' : 'Canal removido.') : 'Esse nome de canal não existe na Twitch. Use só letras, números e _.'); });
+};
+fetch('/chat').then(function (r) { return r.json(); }).then(function (c) { $('canal').value = c.canal; });
+ver(); setInterval(ver, 2000);
+</script>
+</body>
+</html>

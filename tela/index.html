@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="tatico">
+<head>
+<meta charset="utf-8">
+<title>NelonDeck</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<style>
+/* 1rem = 10px num desenho de 640x360. Sem animação e sem recurso novo de CSS/JS: o celular usa um navegador de 2018. */
+@font-face{font-family:Barlow;font-weight:600;src:url(/barlow.woff2) format("woff2")}
+@font-face{font-family:Teko;font-weight:600;src:url(/teko.woff2) format("woff2")}
+@font-face{font-family:Stardos;font-weight:700;src:url(/stardos.woff2) format("woff2")}
+@font-face{font-family:Caesar;font-weight:400;src:url(/caesar.woff2) format("woff2")}
+/* c0 c1 c2 = destaque em atalhos, monitor e live; f = fundo dos botões */
+:root{--letra:600 1em/1 Teko,sans-serif;--c0:#ff8a45;--c1:#b894ff;--c2:#ff6b78;--f0:#0e1319;--f1:#1a1129;--f2:#2b0d13;--txt:#eef1f6;--sub:#a7a3b8}
+.sobrevivencia{--letra:700 1em/1 Stardos,serif;--c0:#e3b14a;--c1:#c3c470;--c2:#f0903c;--f0:#1d1809;--f1:#191b0e;--f2:#29150a;--txt:#f3ead2;--sub:#b3ac8c}
+.jurassico{--letra:400 1em/1 Caesar,serif;--c0:#5fe3c4;--c1:#58c8e8;--c2:#ff8450;--f0:#0a1e1d;--f1:#081d26;--f2:#2b120a;--txt:#e9f5ee;--sub:#93b3ae}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html{background:#000}
+html,body{margin:0;height:100%;overflow:hidden;touch-action:none}
+body{background:#000 50% 50%/cover no-repeat;color:var(--txt);font:600 1.6rem Barlow,sans-serif;--c:var(--c0);--f:var(--f0)}
+.t0{background-size:64rem 36rem}
+body.t1{--c:var(--c1);--f:var(--f1)}body.t2,body.t4{--c:var(--c2);--f:var(--f2)}
+button{font:inherit;color:inherit;background:none;border:0;margin:0;padding:0;text-align:left;outline:0}
+button:active{opacity:.55}
+#tudo{position:absolute;left:50%;top:50%;width:64rem;height:36rem;margin:-18rem 0 0 -32rem;}
+.tela{display:none;position:absolute;left:0;top:0;width:64rem;height:29.6rem}
+.t0 #t0,.t1 #t1,.t2 #t2,.t3 #t3{display:block}
+
+/* ---- atalhos ---- */
+#jogo,#lista{position:absolute}
+#lista button{display:block;overflow:hidden}
+/* CS: lista de compra, letra grande e linha fina */
+.tatico #jogo{left:33rem;top:0;width:31rem;height:29.6rem}
+.tatico #lista{left:1.8rem;top:.8rem;width:31rem}
+.tatico #lista button{width:100%;height:4.7rem;padding-top:1rem;font:600 3.8rem/1 Teko,sans-serif;border-bottom:.1rem solid #2a3340;white-space:nowrap;text-overflow:ellipsis}
+/* PUBG: tábuas de caixa pintadas, em volta do paraquedas */
+.sobrevivencia #jogo{left:20rem;top:0;width:24rem;height:29.6rem}
+.sobrevivencia #lista{left:0;top:0;width:64rem;height:29rem}
+.sobrevivencia #lista button{position:absolute;width:17.6rem;height:7.8rem;padding:0 1.6rem;font:700 2.3rem/1.1 Stardos,serif;color:#171003;background:#8f7940 repeating-linear-gradient(0deg,rgba(60,40,10,.22) 0,rgba(60,40,10,.22) .15rem,transparent .15rem,transparent 2.6rem);box-shadow:inset 0 0 0 .5rem #8f7940,inset 0 0 0 .7rem #5f4c20}
+.sobrevivencia #lista button:nth-child(odd){left:1.6rem}.sobrevivencia #lista button:nth-child(even){right:1.6rem}
+.sobrevivencia #lista button:nth-child(1),.sobrevivencia #lista button:nth-child(2){top:1.6rem}
+.sobrevivencia #lista button:nth-child(3),.sobrevivencia #lista button:nth-child(4){top:10.8rem}
+.sobrevivencia #lista button:nth-child(5),.sobrevivencia #lista button:nth-child(6){top:20rem}
+.sobrevivencia #lista button:nth-child(1),.sobrevivencia #lista button:nth-child(4),.sobrevivencia #lista button:nth-child(5){transform:rotate(-1.2deg)}
+.sobrevivencia #lista button:nth-child(2),.sobrevivencia #lista button:nth-child(3),.sobrevivencia #lista button:nth-child(6){transform:rotate(.9deg)}
+/* ARK: pedras lascadas que se encaixam */
+.jurassico #jogo{left:0;top:0;width:35rem;height:29.6rem}
+.jurassico #lista{left:35.6rem;top:1.4rem;width:26.6rem;height:27.6rem}
+.jurassico #lista button{position:absolute;height:8.6rem;padding:0 1.4rem;font:400 2.5rem/1 Caesar,serif;background:#12403c;text-align:center}
+.jurassico #lista button:nth-child(even){background:#0d343a}
+.jurassico #lista button:nth-child(1){left:0;top:0;width:14.8rem;-webkit-clip-path:polygon(5% 9%,48% 0,96% 6%,100% 58%,91% 97%,40% 100%,3% 90%,0 44%);clip-path:polygon(5% 9%,48% 0,96% 6%,100% 58%,91% 97%,40% 100%,3% 90%,0 44%)}
+.jurassico #lista button:nth-child(2){left:15.2rem;top:.3rem;width:11.4rem;-webkit-clip-path:polygon(0 5%,60% 0,97% 12%,100% 70%,88% 100%,30% 94%,7% 98%,4% 55%);clip-path:polygon(0 5%,60% 0,97% 12%,100% 70%,88% 100%,30% 94%,7% 98%,4% 55%)}
+.jurassico #lista button:nth-child(3){left:0;top:9.3rem;width:12.4rem;-webkit-clip-path:polygon(2% 12%,35% 2%,92% 0,100% 40%,95% 95%,55% 100%,6% 92%,0 60%);clip-path:polygon(2% 12%,35% 2%,92% 0,100% 40%,95% 95%,55% 100%,6% 92%,0 60%)}
+.jurassico #lista button:nth-child(4){left:12.8rem;top:9.4rem;width:13.8rem;-webkit-clip-path:polygon(0 0,45% 6%,95% 2%,100% 50%,96% 90%,50% 100%,5% 95%,3% 45%);clip-path:polygon(0 0,45% 6%,95% 2%,100% 50%,96% 90%,50% 100%,5% 95%,3% 45%)}
+.jurassico #lista button:nth-child(5){left:0;top:18.6rem;width:12.8rem;-webkit-clip-path:polygon(4% 3%,55% 8%,98% 0,100% 62%,90% 100%,42% 95%,0 98%,2% 50%);clip-path:polygon(4% 3%,55% 8%,98% 0,100% 62%,90% 100%,42% 95%,0 98%,2% 50%)}
+.jurassico #lista button:nth-child(6){left:13.2rem;top:18.4rem;width:13.4rem;-webkit-clip-path:polygon(3% 8%,40% 0,94% 7%,100% 48%,97% 96%,48% 100%,2% 91%,0 40%);clip-path:polygon(3% 8%,40% 0,94% 7%,100% 48%,97% 96%,48% 100%,2% 91%,0 40%)}
+
+.sobrevivencia #lista .longo{font-size:1.9rem}.jurassico #lista .longo{font-size:1.9rem;line-height:1.1}
+
+/* ---- monitor: um desenho por tema ---- */
+.m{display:none;position:absolute;left:1.8rem;right:1.8rem;top:1.4rem;height:27.6rem}
+.tatico .m1,.sobrevivencia .m2,.jurassico .m3{display:block}
+.sub{color:var(--sub);font-size:1.6rem}
+.fim{display:flex;justify-content:space-between}.fim b,.det b{display:block;color:var(--txt)}
+/* CS: número gigante e barras em pente de munição */
+.m1 .grande{position:absolute;left:-.4rem;top:0;height:16rem;padding-top:2.4rem;font:600 19rem/15rem Teko,sans-serif;letter-spacing:-.4rem;color:#ff8a45}
+.m1 .de{position:absolute;left:0;top:16.2rem}
+.m1 .det{position:absolute;left:0;top:18.8rem;width:24rem;display:grid;grid-template-columns:1fr 1fr;grid-gap:.6rem 0;line-height:1.1}
+.m1 .det b{font:600 2.9rem/1 Teko,sans-serif;height:2.4rem;padding-top:.2rem}
+.m1 .dir{position:absolute;left:26rem;right:0;top:0}
+.pente{height:7rem}
+.pente p{margin:0;height:4.4rem;display:flex;align-items:flex-end}.pente p span{flex:1;padding-bottom:.7rem}
+.pente p b{font:600 4.4rem/1 Teko,sans-serif;height:3.8rem}.pente em{font-style:normal;margin-left:1rem}
+.pente div{position:relative;height:1.6rem;background:rgba(184,148,255,.2);overflow:hidden}
+.pente i{position:absolute;left:0;top:0;width:100%;height:100%;background:var(--c1);transform:scaleX(var(--p,0));transform-origin:0 0}
+.pente.q i{background:#ff8a45}
+.pente div:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(105deg,transparent 0,transparent 1rem,#0b0711 1rem,#0b0711 1.35rem)}
+.m1 .fim{padding-top:1.4rem;line-height:1.1}.m1 .fim b{font:600 3rem/1 Teko,sans-serif;padding-top:.3rem}
+/* PUBG: bússola da temperatura e zonas do mapa */
+.fita{position:absolute;left:0;right:0;top:0;height:5.6rem;overflow:hidden;border-bottom:.2rem solid var(--c1)}
+.fita svg{position:absolute;left:50%;top:0;width:210rem;height:5.6rem}
+.seta{position:absolute;left:50%;top:5.6rem;margin-left:-1rem;border:1rem solid transparent;border-top:0;border-bottom:1.4rem solid var(--c0)}
+.m2 .grau{position:absolute;left:0;right:0;top:7.4rem;text-align:center;font:700 5.4rem/1 Stardos,serif}
+.m2 .de{position:absolute;left:0;right:0;top:12.6rem;text-align:center}
+.zona{position:absolute;width:14.4rem;height:14.4rem;top:7.4rem;text-align:center}.z1{left:0}.z2{right:0}
+.zona svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.zona b{position:relative;display:block;padding-top:4rem;font:700 3.6rem/1 Stardos,serif}.zona span{position:relative;display:block;margin-top:.1rem;font-size:1.5rem}
+.m2 .ram{position:absolute;left:17.6rem;right:17.6rem;top:16.4rem;text-align:center}
+.m2 .ram b{font:700 2.4rem/1 Stardos,serif;color:var(--txt)}
+.m2 .ram div{height:1.2rem;margin-top:.6rem;border:.2rem solid var(--c1);padding:.1rem}.m2 .ram i{display:block;height:100%;background:var(--c1);transform:scaleX(var(--p,0));transform-origin:0 0}
+.m2 .fim{position:absolute;left:0;right:0;bottom:0;font-size:1.5rem}.m2 .fim b{font:700 2rem/1.2 Stardos,serif}
+/* ARK: colunas de pedra que enchem */
+.col{position:absolute;top:0;width:9.2rem;height:27.6rem;text-align:center}
+.col div{position:absolute;left:0;right:0;top:0;height:24.6rem;background:rgba(20,70,84,.6);overflow:hidden;-webkit-clip-path:polygon(12% 0,86% 2%,100% 9%,95% 40%,100% 72%,90% 98%,14% 100%,0 91%,6% 55%,0 12%);clip-path:polygon(12% 0,86% 2%,100% 9%,95% 40%,100% 72%,90% 98%,14% 100%,0 91%,6% 55%,0 12%)}
+.col:nth-child(even) div{-webkit-clip-path:polygon(6% 3%,70% 0,95% 5%,100% 30%,93% 62%,100% 93%,80% 100%,10% 97%,0 70%,5% 34%);clip-path:polygon(6% 3%,70% 0,95% 5%,100% 30%,93% 62%,100% 93%,80% 100%,10% 97%,0 70%,5% 34%)}
+.col i{position:absolute;left:0;top:0;width:100%;height:100%;background:#1f86a4;transform:scaleY(var(--p,0));transform-origin:0 100%}
+.col.q i{background:#cf4f24}
+.col b{position:absolute;left:0;right:0;top:10.4rem;font:600 3.2rem/1 Barlow,sans-serif;text-shadow:0 .1rem .5rem #000}
+.col span{position:absolute;left:-1rem;right:-1rem;bottom:0;font-size:1.5rem}
+.lado{position:absolute;left:41.4rem;right:0;top:0}
+.lado p{margin:0;height:3.45rem;display:flex;justify-content:space-between;align-items:center;color:var(--sub);font-size:1.6rem}.lado b{color:var(--txt);font-size:1.9rem;font-weight:600;white-space:nowrap}
+
+/* ---- live ---- */
+#cenas{position:absolute;left:1.8rem;top:1.4rem;width:39rem;height:21.4rem;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;grid-gap:.8rem}
+#cenas button,#live{background:var(--f2);padding:1.2rem 1.4rem;display:flex;flex-direction:column;justify-content:flex-end;min-width:0;overflow:hidden}
+#cenas button b,#live b{font:var(--letra);font-size:3.6rem;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#abrechat{position:absolute;right:1.8rem;top:16.8rem;width:20.4rem;height:6rem;background:var(--f2);padding:0 1.4rem;display:flex;align-items:center}
+#abrechat b{font:var(--letra);font-size:3.2rem}#abrechat svg{width:2.8rem;height:2.8rem;margin-right:1rem}
+.sobrevivencia #abrechat{box-shadow:inset 0 0 0 .3rem #7a4316}.sobrevivencia #abrechat b{font-size:2.6rem}
+.jurassico #abrechat{padding:0 2.2rem;-webkit-clip-path:polygon(3% 6%,50% 0,98% 8%,100% 60%,95% 96%,40% 100%,2% 92%,0 40%);clip-path:polygon(3% 6%,50% 0,98% 8%,100% 60%,95% 96%,40% 100%,2% 92%,0 40%)}.jurassico #abrechat b{font-size:2.6rem}
+#cenas .ar{background:var(--c2);color:#210408}
+#aviso{grid-column:1/3;grid-row:1/3;background:var(--f2);padding:0 2rem;display:flex;align-items:center;font-size:1.8rem;line-height:1.4}
+#live{position:absolute;right:1.8rem;top:1.4rem;width:20.4rem;height:14.6rem;background:#c21f33}
+#live b{font-size:4.8rem;white-space:normal;line-height:.95}
+.tatico #cenas button,.tatico #live{-webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - 1.6rem),calc(100% - 1.6rem) 100%,0 100%);clip-path:polygon(0 0,100% 0,100% calc(100% - 1.6rem),calc(100% - 1.6rem) 100%,0 100%)}
+.sobrevivencia #live{background:#a8410f}.sobrevivencia #cenas button,.sobrevivencia #live{box-shadow:inset 0 0 0 .3rem #7a4316}
+.sobrevivencia #cenas button b{font-size:2.6rem}.sobrevivencia #live b{font-size:3.8rem}
+.jurassico #live{background:#b83a12;padding:2.4rem}.jurassico #live b{font-size:4rem}
+.jurassico #cenas button,.jurassico #live{-webkit-clip-path:polygon(3% 4%,48% 0,97% 5%,100% 52%,96% 97%,45% 100%,3% 94%,0 45%);clip-path:polygon(3% 4%,48% 0,97% 5%,100% 52%,96% 97%,45% 100%,3% 94%,0 45%)}
+.jurassico #cenas button{padding:1.6rem 1.8rem}.jurassico #cenas button b{font-size:2.8rem}
+#t2 #live.off{background:var(--f2);opacity:.45}#t2 #live.conf{background:var(--txt);color:#300}
+#vol{position:absolute;left:1.8rem;right:1.8rem;top:23.8rem;display:flex;align-items:center;font-size:1.8rem}
+#vol div{flex:1;height:4.8rem;margin:0 1.8rem;position:relative}
+#vol div:before,#vol i{content:"";position:absolute;left:0;top:1.9rem;height:1rem}
+#vol div:before{right:0;background:rgba(255,255,255,.16)}#vol i{background:var(--c2)}
+#vol u{position:absolute;top:.8rem;width:1.2rem;height:3.2rem;margin-left:-.6rem;background:var(--txt)}
+#vol b{width:7rem;text-align:right;font:var(--letra);font-size:3rem}.jurassico #vol b,.jurassico #fora b{font-family:Barlow;font-weight:600;font-size:2.6rem}
+
+/* ---- chat: tela cheia, com os botões recolhidos numa coluna de ícones ---- */
+#chat{display:none;position:absolute;left:0;top:0;width:64rem;height:36rem}
+.t4 #chat{display:block}.t4 #pe{display:none}
+#msgs{position:absolute;left:1.8rem;right:7.8rem;bottom:1.2rem;max-height:33.6rem;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+#msgs p{flex:none;margin:.9rem 0 0;font-size:2.4rem;line-height:1.3;word-wrap:break-word;overflow-wrap:break-word}
+#msgs b{margin-right:.8rem}
+#chatvazio{position:absolute;left:1.8rem;right:9rem;top:0;height:36rem;display:flex;align-items:center;font-size:2rem;line-height:1.45;color:var(--sub)}
+#lateral{position:absolute;right:1.2rem;top:1.2rem;bottom:1.2rem;width:4.8rem;display:flex;flex-direction:column;justify-content:space-between}
+#lateral button{width:4.8rem;height:10.4rem;display:flex;align-items:center;justify-content:center;background:var(--f2)}
+#lateral svg{width:2.6rem;height:2.6rem}#lateral .mudo{background:#d3202f}#lateral .sem{opacity:.4}
+#lateral .risco{display:none}#lateral .mudo .risco{display:inline}
+
+/* ---- ajustes ---- */
+#temas{position:absolute;left:1.8rem;right:1.8rem;top:1.2rem;height:13.4rem;display:grid;grid-template-columns:repeat(3,1fr);grid-gap:1.2rem}
+#temas button{position:relative;background-color:#000;background-repeat:no-repeat;opacity:.55}
+#temas .sim{opacity:1;box-shadow:0 0 0 .3rem var(--c0)}
+#temas b{position:absolute;left:1.2rem;bottom:.8rem;font-weight:400}
+#dica{position:absolute;left:1.8rem;top:15.4rem;color:var(--sub);font-size:1.6rem}
+#lugares{position:absolute;left:1.8rem;right:1.8rem;top:18.2rem;display:grid;grid-template-columns:repeat(3,1fr);grid-gap:.7rem 1.2rem}
+#lugares button,#opcoes button,#nav button{height:5.2rem;padding:0 1.4rem;font-size:1.8rem;background:#171c20;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#escolha{display:none;position:absolute;left:1.8rem;right:1.8rem;top:1.4rem}.esc #escolha{display:block}.esc #geral{display:none}
+#escolha p{margin:0 0 1rem;font-size:1.8rem}
+#opcoes{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,5.8rem);grid-gap:.7rem 1.2rem;margin-bottom:1rem}
+#t3 #opcoes button{height:5.8rem}
+#nav{display:flex}#t3 #nav button{flex:1;text-align:center;margin-right:1.2rem;background:none;box-shadow:inset 0 0 0 .1rem var(--sub)}#t3 #nav button:last-child{margin-right:0}
+
+/* ---- rodapé ---- */
+#pe{position:absolute;left:1.8rem;right:1.8rem;bottom:.8rem;height:5.4rem;display:flex;align-items:center}
+#pe button{flex:none;height:5.4rem;padding:0 2rem 0 1.4rem;margin-right:1rem;font-size:1.9rem;display:flex;align-items:center;background:var(--f)}
+#t2~#pe button.mudo{background:#d3202f;color:#fff}#pe button.sem{opacity:.4}
+#pe svg{width:2.8rem;height:2.8rem;margin-right:.9rem;flex:none}
+#pe .risco{display:none}#pe .mudo .risco{display:inline}
+.sobrevivencia #pe button{box-shadow:inset 0 0 0 .2rem #5b5026}
+.jurassico #pe button{border-radius:1.6rem .7rem 1.4rem .9rem}
+.tatico #pe button{-webkit-clip-path:polygon(0 0,100% 0,100% calc(100% - 1rem),calc(100% - 1rem) 100%,0 100%);clip-path:polygon(0 0,100% 0,100% calc(100% - 1rem),calc(100% - 1rem) 100%,0 100%)}
+#pontos{flex:none;display:flex;height:5.4rem;align-items:center;padding:0 1rem}
+#pontos i{width:2rem;height:.5rem;background:#4b5358;margin:0 .25rem}
+.t0 #pontos i:nth-child(1),.t1 #pontos i:nth-child(2),.t2 #pontos i:nth-child(3){background:var(--c)}
+#sit{flex:1;min-width:0;display:flex;justify-content:flex-end;white-space:nowrap}#sit span{overflow:hidden;text-overflow:ellipsis;color:var(--sub);font-size:1.6rem}#sit b{margin-left:1.2rem;font-weight:600;font-size:2.2rem;line-height:1}#sit{align-items:center}
+#pe.fala #pontos,#pe.fala #sit b{display:none}
+#pe #ajuste{padding:0 1.5rem;margin:0 0 0 1.4rem}#pe #ajuste svg{margin:0}
+#fora{display:none;position:absolute;left:0;top:0;right:0;bottom:0;background:#000;color:#66706c;align-items:center;justify-content:center;flex-direction:column;font-size:1.8rem}
+#fora b{font:var(--letra);font-size:9rem}
+.caiu #fora{display:flex}
+</style>
+</head>
+<body class="t0">
+<div id="tudo">
+<div class="tela" id="t0"><button id="jogo"></button><div id="lista"></div></div>
+<div class="tela" id="t1">
+<div class="m m1">
+<div class="grande" data-v="temp"></div><div class="de">Placa de vídeo</div>
+<div class="det sub"><span>Clock<b data-v="gmhz"></b></span><span>Ponto quente<b data-v="gmax"></b></span><span>Consumo<b data-v="gw"></b></span><span>Ventoinha<b data-v="grpm"></b></span></div>
+<div class="dir">
+<div class="pente"><p><span>CPU<em class="sub" data-v="cmhz"></em></span><b data-v="cpu"></b></p><div><i data-p="cpu"></i></div></div>
+<div class="pente q"><p><span>Placa de vídeo</span><b data-v="gpu"></b></p><div><i data-p="gpu"></i></div></div>
+<div class="pente"><p><span>RAM</span><b data-v="ram"></b></p><div><i data-p="ram"></i></div></div>
+<div class="fim sub"><span>Baixando<b data-v="baixa"></b></span><span>Enviando<b data-v="sobe"></b></span><span>Disco livre<b data-v="disco"></b></span></div>
+</div></div>
+<div class="m m2">
+<div class="fita"><svg id="fita" viewBox="0 0 2100 56"></svg></div><div class="seta"></div>
+<div class="grau" data-v="temp"></div><div class="de sub">Placa de vídeo</div>
+<div class="zona z1"><svg viewBox="0 0 150 150" fill="none"><circle cx="75" cy="75" r="66" stroke="#3c4022" stroke-width="5"/><circle data-r="cpu" cx="75" cy="75" r="66" stroke="#c3c470" stroke-width="12" transform="rotate(-90 75 75)" stroke-dasharray="0 999"/></svg><b data-v="cpu"></b><span>CPU</span><span class="sub" data-v="cmhz"></span></div>
+<div class="zona z2"><svg viewBox="0 0 150 150" fill="none"><circle cx="75" cy="75" r="66" stroke="#3c4022" stroke-width="5"/><circle data-r="gpu" cx="75" cy="75" r="66" stroke="#e3b14a" stroke-width="12" transform="rotate(-90 75 75)" stroke-dasharray="0 999"/></svg><b data-v="gpu"></b><span>Uso da placa</span><span class="sub" data-v="gmhz"></span></div>
+<div class="ram sub">RAM <b data-v="ram"></b><div><i data-p="ram"></i></div></div>
+<div class="fim sub"><span>Consumo<b data-v="gw"></b></span><span>Ventoinha<b data-v="grpm"></b></span><span>Ponto quente<b data-v="gmax"></b></span><span>Baixando<b data-v="baixa"></b></span><span>Enviando<b data-v="sobe"></b></span><span>Disco livre<b data-v="disco"></b></span></div>
+</div>
+<div class="m m3">
+<div class="col q" style="left:0"><div><i data-p="temp"></i></div><b data-v="temp"></b><span>Temperatura</span></div>
+<div class="col" style="left:10rem"><div><i data-p="gpu"></i></div><b data-v="gpu"></b><span>Placa</span></div>
+<div class="col" style="left:20rem"><div><i data-p="cpu"></i></div><b data-v="cpu"></b><span>CPU</span></div>
+<div class="col" style="left:30rem"><div><i data-p="ram"></i></div><b data-v="ramp"></b><span>RAM</span></div>
+<div class="lado"><p>Clock placa<b data-v="gmhz"></b></p><p>Clock CPU<b data-v="cmhz"></b></p><p>Ponto quente<b data-v="gmax"></b></p><p>Consumo<b data-v="gw"></b></p><p>Ventoinha<b data-v="grpm"></b></p><p>Baixando<b data-v="baixa"></b></p><p>Enviando<b data-v="sobe"></b></p><p>Disco livre<b data-v="disco"></b></p></div>
+</div>
+</div>
+<div class="tela" id="t2">
+<div id="cenas"></div><button id="live"><b></b></button>
+<button id="abrechat"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h30v21H19l-9 7v-7H5Z"/><path d="M12 15h16M12 21h9"/></svg><b>Chat</b></button>
+<div id="vol">Volume<div id="trilho"><i></i><u></u></div><b></b></div>
+</div>
+<div class="tela" id="t3">
+<div id="geral"><div id="temas"></div><div id="dica">Atalhos da tela inicial. Toque em um para trocar.</div><div id="lugares"></div></div>
+<div id="escolha"><p></p><div id="opcoes"></div><div id="nav"><button>Anterior</button><button>Cancelar</button><button>Próxima</button></div></div>
+</div>
+<div id="chat"><div id="chatvazio"></div><div id="msgs"></div><div id="lateral"><button id="volta" aria-label="Voltar aos controles"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7L11 20l13 13"/></svg></button><button id="mic2" aria-label="Microfone"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="14" y="3" width="12" height="20" rx="6"/><path d="M7 18a13 13 0 0 0 26 0M20 31v6"/><path class="risco" d="M5 5l30 30"/></svg></button><button id="disc2" aria-label="Discord"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 27v-7a15 15 0 0 1 30 0v7"/><rect x="4" y="22" width="8" height="13" rx="3"/><rect x="28" y="22" width="8" height="13" rx="3"/><path class="risco" d="M5 5l30 30"/></svg></button></div></div>
+<div id="pe">
+<button id="mic"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><rect x="14" y="3" width="12" height="20" rx="6"/><path d="M7 18a13 13 0 0 0 26 0M20 31v6"/><path class="risco" d="M5 5l30 30"/></svg>Microfone</button>
+<button id="disc"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M5 27v-7a15 15 0 0 1 30 0v7"/><rect x="4" y="22" width="8" height="13" rx="3"/><rect x="28" y="22" width="8" height="13" rx="3"/><path class="risco" d="M5 5l30 30"/></svg>Discord</button>
+<div id="pontos"><i></i><i></i><i></i></div>
+<div id="sit"><span></span><b></b></div>
+<button id="ajuste" aria-label="Configurações"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M4 11h16M32 11h4M4 29h4M20 29h16"/><circle cx="26" cy="11" r="5"/><circle cx="14" cy="29" r="5"/></svg></button>
+</div>
+</div>
+<div id="fora"><b></b><span>Esperando o PC</span></div>
+<script src="/textos.js"></script>
+<script>
+traduzir(document.body);
+(function () {
+  var D = document, $ = function (i) { return D.getElementById(i); };
+  var E = {}, tela = 0, falhas = 0, aviso = '', avisoAte = 0, confirma = 0, arrastando = false, feitos = '', feitas = '', versao = '';
+  function medir() { D.documentElement.style.fontSize = 10 * Math.min(innerWidth / 640, innerHeight / 360) + 'px'; }
+  addEventListener('resize', medir); medir();
+
+  function pedir(metodo, url, corpo, fim) {
+    var x = new XMLHttpRequest();
+    x.open(metodo, url); x.timeout = 4000;
+    if (corpo) x.setRequestHeader('X-Painel', '1');
+    x.onloadend = function () { fim(x.status === 200 ? x.responseText : null); };
+    x.send(corpo ? JSON.stringify(corpo) : null);
+  }
+  function dizer(t) { aviso = t; avisoAte = Date.now() + 2500; rodape(); }
+  function agir(tipo, v, txt) {
+    if (txt) dizer(txt);
+    pedir('POST', '/acao', { tipo: tipo, v: v }, function (r) { if (!r) dizer(T('Não funcionou')); });
+  }
+  // O toque é resolvido no touchend: o navegador atrasa ou perde o click logo depois de um arraste.
+  function toque(el, f) { el.onclick = el.tocar = f; }
+
+  function n(v, casas) { v = v.toFixed(casas); return IDIOMA === 'en' ? v : v.replace('.', ','); }
+  function rede(b) { return b == null ? '--' : b < 1e6 ? n(b / 1e3, 0) + ' kb/s' : n(b / 1e6, b < 1e7 ? 1 : 0) + ' Mb/s'; }
+  function cada(q, f) { [].forEach.call(D.querySelectorAll(q), f); }
+  function por(k, v) { cada('[data-v=' + k + ']', function (e) { e.textContent = v; }); }
+  function encher(k, p) { // p de 0 a 1
+    p = Math.max(0, Math.min(1, p || 0));
+    cada('[data-p=' + k + ']', function (e) { e.style.setProperty('--p', p); });
+    cada('[data-r=' + k + ']', function (e) { e.setAttribute('stroke-dasharray', p * 414.7 + ' 999'); });
+  }
+
+  function rodape() {
+    var o = E.obs || {};
+    var t = Date.now() < avisoAte ? aviso : T(tela === 2 && o.ao_vivo ? 'Ao vivo' : '');
+    $('pe').className = Date.now() < avisoAte ? 'fala' : '';
+    $('sit').firstChild.textContent = t; $('sit').lastChild.textContent = E.hora || '';
+    $('mic').className = $('mic2').className = E.mic == null ? 'sem' : E.mic ? 'mudo' : '';
+    $('disc').className = $('disc2').className = E.discord == null ? 'sem' : E.discord ? 'mudo' : '';
+  }
+  // nome na tela, ids na Steam, letra e enquadramento da miniatura
+  var TEMAS = {
+    tatico: ['CS2', ['730'], '600 4rem/1 Teko', '88% 12%'],
+    sobrevivencia: ['PUBG', ['578080'], '700 2.8rem/1 Stardos', '50% 0'],
+    jurassico: ['ARK', ['346110', '2399830'], '400 3.4rem/1 Caesar', '14% 10%']
+  };
+  var opcoes = [], pagina = 0, lugar = 0, ajustes = '';
+  function meu() { return TEMAS.hasOwnProperty(E.tema) ? E.tema : 'tatico'; }
+  // O jogo do tema já é a arte da tela; a lista mostra os outros, guardando o lugar de cada um.
+  function visiveis() {
+    return (E.atalhos || []).map(function (a, i) { return { nome: a.id === 'internet' ? T(a.nome) : a.nome, id: a.id, i: i }; })
+      .filter(function (a) { return TEMAS[meu()][1].indexOf(a.id) < 0; }).slice(0, 6);
+  }
+  function atalhos() {
+    var l = visiveis(), k = JSON.stringify([meu(), l]);
+    if (k === feitos) return; feitos = k;
+    $('jogo').setAttribute('aria-label', 'Abrir ' + TEMAS[meu()][0]);
+    $('lista').innerHTML = '';
+    l.forEach(function (a) {
+      var b = D.createElement('button'); b.textContent = a.nome; if (a.nome.length > 9) b.className = 'longo';
+      toque(b, function () { agir('abrir', a.i, T('Abrindo') + ' ' + a.nome); });
+      $('lista').appendChild(b);
+    });
+  }
+  function configurar() {
+    var k = JSON.stringify([meu(), E.atalhos]); if (k === ajustes) return; ajustes = k;
+    $('temas').innerHTML = ''; $('lugares').innerHTML = '';
+    Object.keys(TEMAS).forEach(function (t) {
+      var b = D.createElement('button'), n = D.createElement('b');
+      n.textContent = TEMAS[t][0]; n.style.font = TEMAS[t][2]; b.appendChild(n);
+      b.style.backgroundImage = 'url(/fundo/' + t + '-0.jpg)'; b.style.backgroundSize = 'auto 165%'; b.style.backgroundPosition = TEMAS[t][3];
+      if (t === meu()) b.className = 'sim';
+      toque(b, function () { E.tema = t; tema(); configurar(); agir('tema', t); });
+      $('temas').appendChild(b);
+    });
+    visiveis().forEach(function (a) {
+      var b = D.createElement('button'); b.textContent = a.nome;
+      toque(b, function () {
+        lugar = a.i; pagina = 0; $('escolha').firstChild.textContent = a.nome + ': ' + T('O que entra no lugar deste?');
+        dizer(T('Lendo a Steam'));
+        pedir('GET', '/opcoes', null, function (r) { if (!r) return dizer(T('Não funcionou')); opcoes = JSON.parse(r); listar(); $('t3').className = 'tela esc'; });
+      });
+      $('lugares').appendChild(b);
+    });
+  }
+  function listar() {
+    $('opcoes').innerHTML = '';
+    opcoes.slice(pagina * 6, pagina * 6 + 6).forEach(function (o) {
+      var b = D.createElement('button'); b.textContent = o.id === 'internet' ? T(o.nome) : o.nome;
+      toque(b, function () { agir('trocar', { lugar: lugar, id: o.id }, T('Trocado') + ': ' + o.nome); $('t3').className = 'tela'; });
+      $('opcoes').appendChild(b);
+    });
+    var n = $('nav').children; n[0].style.opacity = pagina ? 1 : .3; n[2].style.opacity = (pagina + 1) * 6 < opcoes.length ? 1 : .3;
+  }
+  function virar(d) { var p = pagina + d; if (p >= 0 && p * 6 < opcoes.length) { pagina = p; listar(); } }
+  var fundoAtual = '';
+  function tema() {
+    D.documentElement.className = meu();
+    var f = tela > 2 ? 'none' : 'url(/fundo/' + meu() + '-' + tela + '.jpg)';
+    if (f !== fundoAtual) { fundoAtual = f; D.body.style.backgroundImage = f; }
+  }
+
+  function cenas() {
+    var o = E.obs || {}, l = (o.cenas || []).slice(0, 4), k = JSON.stringify([o.ligado, o.motivo, l, o.cena]);
+    if (k !== feitas) {
+      feitas = k; $('cenas').innerHTML = '';
+      if (!o.ligado) {
+        var a = D.createElement('div'); a.id = 'aviso';
+        a.textContent = T(o.motivo === 'desativado' ? 'O OBS está aberto, mas a conexão está desligada nele. No PC: Ferramentas > Configurações do servidor WebSocket > marque Ativar servidor WebSocket > OK. É só uma vez.'
+          : o.motivo === 'senha' ? 'O OBS recusou a senha. Feche e abra o OBS e tente de novo.' : 'OBS fechado. Toque aqui para abrir.');
+        if (o.motivo === 'fechado') toque(a, function () { agir('abrir_obs', 1, T('Abrindo') + ' OBS'); });
+        $('cenas').appendChild(a);
+      }
+      l.forEach(function (nome) {
+        var b = D.createElement('button'), ar = nome === o.cena;
+        b.innerHTML = '<b></b>'; b.className = ar ? 'ar' : ''; b.firstChild.textContent = nome;
+        toque(b, function () { E.obs.cena = nome; cenas(); agir('cena', nome); });
+        $('cenas').appendChild(b);
+      });
+    }
+    var c = Date.now() < confirma;
+    $('live').className = !o.ligado ? 'off' : c ? 'conf' : o.ao_vivo ? 'ar' : '';
+    $('live').lastChild.textContent = T(c ? 'Confirmar?' : o.ao_vivo ? 'Parar live' : 'Iniciar live');
+  }
+  function volume(v) {
+    $('vol').lastChild.textContent = v == null ? '--' : v + '%';
+    $('trilho').firstChild.style.width = $('trilho').lastChild.style.left = (v || 0) + '%';
+  }
+  function desenhar() {
+    rodape();
+    if (tela === 0) atalhos();
+    if (tela === 1) {
+      var g = 1073741824, um = function (k, v, u) { por(k, v == null ? '--' : v + u); };
+      um('cpu', E.cpu, '%'); um('gpu', E.gpu, '%'); um('temp', E.temp, '°'); um('gmax', E.gpu_max, '°');
+      um('gmhz', E.gpu_mhz, ' MHz'); um('gw', E.gpu_w, ' W'); um('grpm', E.gpu_rpm, ' RPM');
+      por('cmhz', E.cpu_mhz ? n(E.cpu_mhz / 1000, 2) + ' GHz' : '');
+      por('ram', E.ram ? n(E.ram / g, 0) + ' ' + T('de') + ' ' + n(E.ram_total / g, 0) + ' GB' : '--'); por('ramp', E.ram ? n(100 * E.ram / E.ram_total, 0) + '%' : '--');
+      por('baixa', rede(E.baixa)); por('sobe', rede(E.sobe)); por('disco', E.disco ? n(E.disco / g, 0) + ' GB' : '--');
+      encher('cpu', E.cpu / 100); encher('gpu', E.gpu / 100); encher('temp', E.temp / 100); encher('ram', E.ram / E.ram_total);
+      $('fita').style.transform = 'translateX(' + (-(E.temp || 0) * 2) + 'rem)';
+    }
+    if (tela === 3) configurar();
+    if (tela === 4) conversa();
+    if (tela === 2) { cenas(); if (!arrastando) volume(E.volume); }
+  }
+  function ir(i) {
+    if (i < 0 || i > 4) return;
+    tela = i; $('t3').className = 'tela'; confirma = 0; D.body.className = 't' + i + (falhas > 2 ? ' caiu' : ''); tema(); desenhar();
+  }
+
+  (function () { // régua da bússola: 20 unidades por grau
+    var s = '';
+    for (var t = 0; t <= 104; t++) s += '<path stroke="#c3c470" stroke-width="' + (t % 5 ? 1.5 : 3) + '" d="M' + t * 20 + ' 56v-' + (t % 5 ? 9 : 18) + '"/>' + (t % 10 ? '' : '<text x="' + t * 20 + '" y="28" fill="#f3ead2" font-family="Stardos" font-weight="700" font-size="22" text-anchor="middle">' + t + '</text>');
+    $('fita').innerHTML = s;
+  })();
+  toque($('jogo'), function () { agir('abrir_tema', 1, T('Abrindo') + ' ' + TEMAS[meu()][0]); });
+  toque($('ajuste'), function () { ir(tela === 3 ? 0 : 3); });
+  toque($('nav').children[0], function () { virar(-1); });
+  toque($('nav').children[1], function () { $('t3').className = 'tela'; });
+  toque($('nav').children[2], function () { virar(1); });
+  [$('mic'), $('mic2')].forEach(function (b) { toque(b, function () { if (E.mic == null) return dizer(T('Sem microfone')); E.mic = !E.mic; rodape(); agir('mic', E.mic); }); });
+  [$('disc'), $('disc2')].forEach(function (b) { toque(b, function () { if (E.discord == null) return dizer(T('Discord sem som')); E.discord = !E.discord; rodape(); agir('discord', E.discord); }); });
+  toque($('pontos'), function () { ir(tela > 1 ? 0 : tela + 1); });
+  toque($('live'), function () {
+    var o = E.obs || {}; if (!o.ligado) return;
+    if (Date.now() < confirma) { confirma = 0; agir('live', !o.ao_vivo, T(o.ao_vivo ? 'Parando' : 'Iniciando')); }
+    else { confirma = Date.now() + 3000; setTimeout(cenas, 3050); }
+    cenas();
+  });
+
+  function deslizar(d) {
+    if (tela === 4) { if (d < 0) ir(2); return; }
+    if (tela === 3) { if ($('t3').className !== 'tela') virar(d); else ir(0); }
+    else if (tela + d >= 0 && tela + d < 3) ir(tela + d);
+  }
+  toque($('abrechat'), function () { ir(4); });
+  toque($('volta'), function () { ir(2); });
+
+  // Nome escuro some no fundo preto: clareia até dar para ler.
+  function cor(c) {
+    var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(c); if (!m) return '';
+    var v = [1, 2, 3].map(function (i) { return parseInt(m[i], 16); }), luz = (v[0] * 3 + v[1] * 6 + v[2]) / 10, f = luz < 130 ? (130 - luz) / (255 - luz) : 0;
+    return 'rgb(' + v.map(function (x) { return Math.round(x + (255 - x) * f); }).join(',') + ')';
+  }
+  var chatVisto = 0, canal = null;
+  function conversa() {
+    pedir('GET', '/chat?desde=' + chatVisto, null, function (r) {
+      if (!r) return; var c = JSON.parse(r), M = $('msgs');
+      if (c.canal !== canal || c.total < chatVisto) { canal = c.canal; M.innerHTML = ''; }
+      c.msgs.forEach(function (m) {
+        var p = D.createElement('p'), b = D.createElement('b');
+        b.textContent = m.nome; b.style.color = cor(m.cor) || 'var(--c2)';
+        p.appendChild(b); p.appendChild(D.createTextNode(m.texto)); M.appendChild(p);
+      });
+      while (M.children.length > 20) M.removeChild(M.firstChild);
+      chatVisto = c.total;
+      $('chatvazio').textContent = M.children.length ? '' : T(!c.canal ? 'Falta dizer qual é o seu canal da Twitch. No PC, clique no ícone do NelonDeck perto do relógio e abra Instalar no celular e ajuda.'
+        : c.ligado ? 'Chat conectado. As mensagens aparecem aqui.' : 'Conectando ao chat.');
+    });
+  }
+  var enviado = 0;
+  function mexer(x, fim) {
+    var r = $('trilho').getBoundingClientRect(), v = Math.round(100 * Math.max(0, Math.min(1, (x - r.left) / r.width)));
+    E.volume = v; volume(v);
+    if (fim || Date.now() - enviado > 150) { enviado = Date.now(); agir('volume', v); }
+  }
+  var x0, y0;
+  addEventListener('touchstart', function (e) {
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    arrastando = $('trilho').contains(e.target); if (arrastando) mexer(x0);
+  });
+  addEventListener('touchmove', function (e) { if (arrastando) mexer(e.touches[0].clientX); });
+  addEventListener('touchend', function (e) {
+    var x = e.changedTouches[0].clientX, y = e.changedTouches[0].clientY;
+    if (arrastando) { mexer(x, true); arrastando = false; return; }
+    if (Math.abs(x - x0) > innerWidth / 8 && Math.abs(x - x0) > Math.abs(y - y0)) deslizar(x < x0 ? 1 : -1);
+    else if (Math.abs(x - x0) < 15 && Math.abs(y - y0) < 15) {
+      for (var el = e.target; el; el = el.parentElement) if (el.tocar) { e.preventDefault(); el.tocar(); break; }
+    }
+  }, { passive: false });
+  $('trilho').onclick = function (e) { mexer(e.clientX, true); }; // mouse, ao ver no PC
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') deslizar(1); if (e.key === 'ArrowLeft') deslizar(-1); });
+
+  (function atualizar() {
+    pedir('GET', '/estado', null, function (r) {
+      if (r) { falhas = 0; var v = E.volume; E = JSON.parse(r); if (arrastando) E.volume = v; tema();
+        if (versao && E.versao !== versao) return location.reload(); versao = E.versao; } else falhas++;
+      D.body.className = 't' + tela + (falhas > 2 ? ' caiu' : '');
+      if (falhas > 2) { var h = new Date(); $('fora').firstChild.textContent = ('0' + h.getHours()).slice(-2) + ':' + ('0' + h.getMinutes()).slice(-2); }
+      else desenhar();
+      setTimeout(atualizar, 1000);
+    });
+  })();
+  // A tela AMOLED marca com imagem parada: anda alguns pixels a cada minuto.
+  var passo = 0;
+  setInterval(function () { passo = (passo + 1) % 8; var a = passo * Math.PI / 4;
+    D.body.style.transform = 'translate(' + Math.round(4 * Math.cos(a)) + 'px,' + Math.round(4 * Math.sin(a)) + 'px)'; }, 60000);
+})();
+</script>
+</body>
+</html>
