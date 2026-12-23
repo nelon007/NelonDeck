@@ -1,6 +1,6 @@
 [package]
 name = "nelondeck"
-version = "1.0.2"
+version = "1.0.3"
 description = "Seu Android antigo como painel do PC"
 build = "build.rs"
 edition = "2021"
