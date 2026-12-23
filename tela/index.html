@@ -262,18 +262,17 @@ traduzir(document.body);
     $('mic').className = $('mic2').className = E.mic == null ? 'sem' : E.mic ? 'mudo' : '';
     $('disc').className = $('disc2').className = E.discord == null ? 'sem' : E.discord ? 'mudo' : '';
   }
-  // nome na tela, ids na Steam, letra e enquadramento da miniatura
+  // nome na tela, letra e enquadramento da miniatura
   var TEMAS = {
-    tatico: ['CS2', ['730'], '600 4rem/1 Teko', '88% 12%'],
-    sobrevivencia: ['PUBG', ['578080'], '700 2.8rem/1 Stardos', '50% 0'],
-    jurassico: ['ARK', ['346110', '2399830'], '400 3.4rem/1 Caesar', '14% 10%']
+    tatico: ['CS2', '600 4rem/1 Teko', '88% 12%'],
+    sobrevivencia: ['PUBG', '700 2.8rem/1 Stardos', '50% 0'],
+    jurassico: ['ARK', '400 3.4rem/1 Caesar', '14% 10%']
   };
   var opcoes = [], pagina = 0, lugar = 0, ajustes = '';
   function meu() { return TEMAS.hasOwnProperty(E.tema) ? E.tema : 'tatico'; }
-  // O jogo do tema já é a arte da tela; a lista mostra os outros, guardando o lugar de cada um.
+  // Os 6 primeiros do config.json, iguais em todos os temas. A arte abre o jogo do tema, à parte.
   function visiveis() {
-    return (E.atalhos || []).map(function (a, i) { return { nome: a.id === 'internet' ? T(a.nome) : a.nome, id: a.id, i: i }; })
-      .filter(function (a) { return TEMAS[meu()][1].indexOf(a.id) < 0; }).slice(0, 6);
+    return (E.atalhos || []).slice(0, 6).map(function (a, i) { return { nome: a.id === 'internet' ? T(a.nome) : a.nome, id: a.id, i: i }; });
   }
   function atalhos() {
     var l = visiveis(), k = JSON.stringify([meu(), l]);
@@ -291,8 +290,8 @@ traduzir(document.body);
     $('temas').innerHTML = ''; $('lugares').innerHTML = '';
     Object.keys(TEMAS).forEach(function (t) {
       var b = D.createElement('button'), n = D.createElement('b');
-      n.textContent = TEMAS[t][0]; n.style.font = TEMAS[t][2]; b.appendChild(n);
-      b.style.backgroundImage = 'url(/fundo/' + t + '-0.jpg)'; b.style.backgroundSize = 'auto 165%'; b.style.backgroundPosition = TEMAS[t][3];
+      n.textContent = TEMAS[t][0]; n.style.font = TEMAS[t][1]; b.appendChild(n);
+      b.style.backgroundImage = 'url(/fundo/' + t + '-0.jpg)'; b.style.backgroundSize = 'auto 165%'; b.style.backgroundPosition = TEMAS[t][2];
       if (t === meu()) b.className = 'sim';
       toque(b, function () { E.tema = t; tema(); configurar(); agir('tema', t); });
       $('temas').appendChild(b);
