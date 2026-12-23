@@ -1,0 +1,21 @@
+# Ao criar uma tag (v1.0.1), o GitHub compila o programa e publica para baixar.
+name: Lançar versão
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp target/release/nelondeck.exe NelonDeck.exe
+          sha256sum NelonDeck.exe > NelonDeck.exe.sha256
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --title "NelonDeck $GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" NelonDeck.exe NelonDeck.exe.sha256 --clobber
